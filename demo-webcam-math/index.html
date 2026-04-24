@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplicação com Webcam</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Visão computacional básica</p>
+      <h1>Veja a multiplicação nascer dos objetos na mesa</h1>
+      <p class="intro">
+        Use tampinhas, blocos ou peças coloridas. A webcam observa a mesa, identifica objetos parecidos
+        pela cor e tenta transformar a cena em grupos visuais de multiplicação.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="layout">
+        <div class="camera-panel">
+          <p class="label">Câmera</p>
+          <div class="video-shell">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+          </div>
+          <p class="hint">
+            Dica: use objetos da mesma cor sobre um fundo contrastante. Clique no vídeo para escolher a cor dos objetos.
+          </p>
+        </div>
+
+        <div class="control-panel">
+          <p class="label">Ações</p>
+          <div class="actions">
+            <button id="startButton" type="button">Ligar câmera</button>
+            <button id="analyzeButton" type="button" disabled>Analisar cena</button>
+          </div>
+
+          <div class="swatch-row">
+            <span class="swatch-label">Cor selecionada</span>
+            <span id="colorSwatch" class="swatch"></span>
+          </div>
+
+          <div class="result-card">
+            <p class="label">Leitura matemática</p>
+            <p id="resultText" class="result-text">Ligue a câmera e clique em um objeto colorido.</p>
+          </div>
+
+          <div class="result-card">
+            <p class="label">Contagem</p>
+            <p id="countText" class="metric">0 objetos</p>
+          </div>
+
+          <div class="result-card">
+            <p class="label">Organização sugerida</p>
+            <p id="groupText" class="metric">0 x 0 = 0</p>
+          </div>
+
+          <div class="result-card">
+            <p class="label">Explicação para a criança</p>
+            <p id="explanationText" class="explanation">
+              Quando os objetos formam linhas e colunas, a multiplicação deixa de ser um símbolo abstrato e vira uma quantidade que pode ser vista.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

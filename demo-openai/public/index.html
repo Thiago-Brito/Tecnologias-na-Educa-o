@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice AI com OpenAI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">MVP com API da OpenAI</p>
+      <h1>Treino de fala com feedback gerado por IA</h1>
+      <p class="intro">
+        Grave sua tentativa, envie para transcrição e receba uma devolutiva curta como se fosse um tutor de conversação.
+      </p>
+    </section>
+
+    <section class="card">
+      <label for="scenario">Situação</label>
+      <select id="scenario"></select>
+
+      <div class="target-block">
+        <p class="label">Sugestão da próxima fala do aluno</p>
+        <p id="targetPhrase" class="target-phrase"></p>
+      </div>
+
+      <div class="actions">
+        <button id="startButton" type="button">Iniciar conversa</button>
+        <button id="recordButton" type="button">Gravar</button>
+        <button id="stopButton" type="button" disabled>Parar</button>
+      </div>
+
+      <div class="chat-shell">
+        <p class="label">Conversa</p>
+        <div id="chatMessages" class="chat-messages"></div>
+      </div>
+
+      <div class="status-grid">
+        <div>
+          <p class="label">Transcrição</p>
+          <p id="spokenText" class="panel muted">Nenhum áudio enviado ainda.</p>
+        </div>
+        <div>
+          <p class="label">Correção imediata</p>
+          <p id="feedbackText" class="panel muted">Inicie a conversa para receber a primeira orientação.</p>
+        </div>
+      </div>
+
+      <div class="score-row">
+        <span>Score estimado</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+
+      <p id="hintText" class="footnote">Próximo assunto: inicie a conversa primeiro.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

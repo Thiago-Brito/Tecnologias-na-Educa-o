@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice AI Hello World</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Pronúncia assistida por IA</p>
+      <h1>Destrave a fala com um tutor de voz básico</h1>
+      <p class="intro">
+        Este protótipo simula um treino de conversação para iniciantes. O aluno ouve uma frase,
+        repete no microfone e recebe um feedback imediato, sem julgamento.
+      </p>
+    </section>
+
+    <section class="card">
+      <label for="scenario">Situação</label>
+      <select id="scenario"></select>
+
+      <div class="target-block">
+        <p class="label">Frase para praticar</p>
+        <p id="targetPhrase" class="target-phrase"></p>
+      </div>
+
+      <div class="actions">
+        <button id="listenButton" type="button">Ouvir frase</button>
+        <button id="recordButton" type="button">Falar agora</button>
+      </div>
+
+      <div class="status-grid">
+        <div>
+          <p class="label">Você disse</p>
+          <p id="spokenText" class="panel muted">Ainda sem captura de voz.</p>
+        </div>
+        <div>
+          <p class="label">Feedback imediato</p>
+          <p id="feedbackText" class="panel muted">Clique em "Falar agora" para começar.</p>
+        </div>
+      </div>
+
+      <div class="score-row">
+        <span>Nível de aproximação da frase:</span>
+        <strong id="scoreValue">0%</strong>
+      </div>
+
+      <p class="footnote">
+        MVP: usa reconhecimento de fala do navegador e síntese de voz local. É um “hello world”
+        da ideia, não uma análise fonética clínica.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
